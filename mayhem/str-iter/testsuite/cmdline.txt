@@ -1,0 +1,1 @@
+git commit -m "msg with spaces" && echo done; dir /s

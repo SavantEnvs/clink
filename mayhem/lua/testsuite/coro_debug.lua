@@ -1,0 +1,10 @@
+local function f(...)
+  local a, b = debug.getlocal(1, -1)
+  local info = debug.getinfo(1, "nSl")
+  return a, b, info.short_src, select("#", ...)
+end
+print(f(1, 2, 3))
+local co = coroutine.wrap(function(x) local y = coroutine.yield(x + 1) return y * 2 end)
+print(co(1), co(10))
+local mt = setmetatable({}, { __index = function(_, k) return k .. "!" end })
+print(mt.hello, pcall(error, { code = 1 }))

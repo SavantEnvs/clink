@@ -1,0 +1,9 @@
+project: savantenvs/clink
+target: str-iter
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/str-iter/testsuite
+cmds:
+  - cmd: /mayhem/mayhem/out/fuzz_str_iter
+    libfuzzer: true
+    timeout: 5
